@@ -1,0 +1,10 @@
+{
+    "java.project.sourcePaths": [
+        "programa/src"
+    ],
+    "java.project.outputPath": "programa/bin",
+    "java.project.referencedLibraries": [
+        "programa/lib/**/*.jar"
+    ],
+    "files.encoding": "utf8"
+}

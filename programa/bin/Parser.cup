@@ -1,0 +1,132 @@
+/*
+ * Proyecto 1 - Compiladores e Interpretes
+ * Instituto Tecnologico de Costa Rica
+ *
+ * Archivo: Parser.cup
+ *
+ * Objetivo:
+ * Declarar los terminales utilizados por el analizador lexico.
+ *
+ * Entrada:
+ * Especificacion de los tokens del lenguaje.
+ *
+ * Salida:
+ * Generacion de las clases sym.java y parser.java.
+ *
+ * Restricciones:
+ * Esta version se limita al soporte del analisis lexico.
+ */
+
+
+// Palabras reservadas
+//  Basadas en los incisos b, e, q y r
+
+
+terminal GLOB;
+terminal LOC;
+terminal GIFT;
+terminal NAVIDAD;
+terminal COAL;
+
+
+// Estructuras de control
+// Basadas en el inciso o
+
+terminal IF;
+terminal ELIF;
+terminal ELSE;
+terminal LOOP;
+terminal EXIT;
+terminal WHEN;
+terminal END;
+terminal SWITCH;
+terminal RETURN;
+terminal BREAK;
+
+
+// Entrada y salida
+
+terminal SHOW;
+terminal GET;
+
+
+// Operadores 
+
+terminal SUMA;
+terminal RESTA;
+terminal MULTIPLICACION;
+terminal DIVISION;
+terminal DIVISION_ENTERA;
+terminal MODULO;
+terminal POTENCIA;
+terminal INCREMENTO;
+terminal DECREMENTO;
+
+
+// Expresiones racionales
+
+terminal MENOR;
+terminal MENOR_IGUAL;
+terminal MAYOR;
+terminal MAYOR_IGUAL;
+terminal IGUAL;
+terminal DIFERENTE;
+
+
+// Operadores lógicos
+
+terminal AND;
+terminal OR;
+terminal NOT;
+
+
+// Delimitadores
+
+terminal BLOQUE_ABRE;
+terminal BLOQUE_CIERRA;
+terminal PARENTESIS_ABRE;
+terminal PARENTESIS_CIERRA;
+terminal INDICE_ABRE;
+terminal INDICE_CIERRA;
+terminal FIN_SENTENCIA;
+terminal COMA;
+
+
+// Asignacion
+
+terminal ASIGNACION;
+
+
+// Identificadores y literales
+
+terminal IDENTIFICADOR;
+terminal LITERAL_ENTERO;
+terminal LITERAL_FLOTANTE;
+terminal LITERAL_CARACTER;
+terminal LITERAL_CADENA;
+terminal LITERAL_BOOLEANO;
+
+
+// Tipo de datos
+
+terminal TIPO_ENTERO;
+terminal TIPO_FLOTANTE;
+terminal TIPO_BOOLEANO;
+terminal TIPO_CARACTER;
+terminal TIPO_CADENA;
+
+
+// Produccion minima para cup
+
+/*
+ * Produccion vacia utilizada temporalmente para
+ * permitir la generacion de las clases de CUP.
+ *
+ * No realiza validaciones sintacticas.
+ */
+
+non terminal programa;
+
+start with programa;
+
+programa ::= ;
