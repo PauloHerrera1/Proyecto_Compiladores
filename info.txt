@@ -1,8 +1,8 @@
 Curso:                    Compiladores e intérpretes GR60
-Semestre y año:           Verano 2026
+Semestre y año:           Verano 2026-2027
 Estudiantes:              + Flora Jimena Rodríguezz Poma - 2023047964 
                           + Paulo César Herrera Arias - 2023107673
 Proyecto:                 Proyecto programado #1
 
-Fecha de entrega:         23/12/26
+Fecha de entrega:         24/12/26
 Estatus:                  Muy buena
