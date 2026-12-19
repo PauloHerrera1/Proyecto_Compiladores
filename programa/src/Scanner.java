@@ -423,8 +423,7 @@ class Scanner implements java_cup.runtime.Scanner {
   *   el análisis del código fuente.
   * Entrada: No aplica, utiliza la información de la coincidencia 
   *   actual del scanner.
-  * Salida: Mensaje de error en la salida de errores y su 
-  *   almacenamiento.
+  * Salida: Se almacena el error en la lista de errores.
   */
   private void reportarError() {
     String error = "Error léxico: " + yytext()
@@ -432,7 +431,6 @@ class Scanner implements java_cup.runtime.Scanner {
                     + ", columna " + (yycolumn + 1);
 
     errores.add(error);
-    System.err.println(error);
   }
   /*
   * Objetivo: Devolver la lista con los errores encontrados
