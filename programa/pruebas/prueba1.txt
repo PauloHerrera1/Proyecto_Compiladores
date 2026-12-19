@@ -1,4 +1,11 @@
-glob int numero Ͱ 10 »
-loc float precio Ͱ 3.25 »
-loc boolean activo Ͱ True »
-show є numero э »
+loc int edad Ͱ 25 »
+glob float precio Ͱ 12.5 »
+show є "Hola mundo" э »
+
+| Este es un comentario de una línea
+
+¡ Este es un comentario
+de varias líneas !
+
+edad Ͱ @ 8 + 2 »
+show є edad э »

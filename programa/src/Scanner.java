@@ -20,12 +20,14 @@
  * y columna. Además, reporta los errores léxicos encontrados.
  *
  * Restricciones:
- * Esta version se limita al analisis lexico, entonces hace
+ * Esta version se limita al analisis lexico, entonces no hace
  * validaciones sintácticas o semánticas. Ante un error léxico
  * realiza una recuperación en modo pánico.
  */
 
 import java_cup.runtime.*;
+import java.util.List;
+import java.util.ArrayList;
 
 
 @SuppressWarnings("fallthrough")
@@ -403,6 +405,9 @@ class Scanner implements java_cup.runtime.Scanner {
   private boolean zzEOFDone;
 
   /* user code: */
+  //Lista para guardar los errores
+  private final List<String> errores = new ArrayList<>();
+
   /*
   * Objetivo: Crear un símbolo con la información del token
   *   reconocido por el analizador.
@@ -418,12 +423,25 @@ class Scanner implements java_cup.runtime.Scanner {
   *   el análisis del código fuente.
   * Entrada: No aplica, utiliza la información de la coincidencia 
   *   actual del scanner.
-  * Salida: Mensaje de error en la salida estándar de errores.
+  * Salida: Mensaje de error en la salida de errores y su 
+  *   almacenamiento.
   */
   private void reportarError() {
-      System.err.println("Error léxico: " + yytext()
-                            + " en línea " + (yyline + 1)
-                            + ", columna " + (yycolumn + 1));
+    String error = "Error léxico: " + yytext()
+                    + " en línea " + (yyline + 1)
+                    + ", columna " + (yycolumn + 1);
+
+    errores.add(error);
+    System.err.println(error);
+  }
+  /*
+  * Objetivo: Devolver la lista con los errores encontrados
+  *   para así crear el reporte de errores.
+  * Entrada: No aplica, utiliza la lista declarada en este bloque.
+  * Salida: La lista de errores.
+  */
+  public List<String> getErrores() {
+      return errores;
   }
 
 
