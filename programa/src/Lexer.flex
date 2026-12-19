@@ -1,0 +1,208 @@
+/*  
+ * Archivo: Lexer.flex
+ *
+ * Objetivo:
+ * Definir las reglas léxicas del lenguaje descrito en el Anexo I
+ * mediante las herramientas de JFlex, permitiendo reconocer tokens,
+ * errores léxicos y su recuperación mediante el modo pánico.
+ *
+ * Entrada:
+ * Archivo de código fuente escrito en el lenguaje especificado y
+ * recibido mediante un objeto Reader.
+ *
+ * Salida:
+ * Generación de la clase Scanner.java, encargada de retornar
+ * objetos Symbol que contienen el tipo de token, lexema, línea
+ * y columna. Además, reporta los errores léxicos encontrados.
+ *
+ * Restricciones:
+ * Esta version se limita al analisis lexico, entonces hace
+ * validaciones sintácticas o semánticas. Ante un error léxico
+ * realiza una recuperación en modo pánico.
+ */
+
+import java_cup.runtime.*;
+
+%%
+
+/* ------ Configuración del analizador léxico ------ */
+
+%class Scanner //Nombre de la clase generada.
+%unicode       //Permite reconocer caracteres Unicode.
+%cup           //Habilita la integración con Java CUP.
+%line          //Habilita el contador de líneas.
+%column        //Habilita el contador de columnas.
+
+%{
+  /*
+  * Objetivo: Crear un símbolo con la información del token
+  *   reconocido por el analizador.
+  * Entrada: Identificador del tipo de token.
+  * Salida: Objeto Symbol con tipo, línea, columna y lexema.
+  */
+  private Symbol symbol(int type) {
+    return new Symbol(type, yyline, yycolumn, yytext());
+  }
+
+  /*
+  * Objetivo: Reportar un error léxico encontrado durante
+  *   el análisis del código fuente.
+  * Entrada: No aplica, utiliza la información de la coincidencia 
+  *   actual del scanner.
+  * Salida: Mensaje de error en la salida estándar de errores.
+  */
+  private void reportarError() {
+      System.err.println("Error léxico: " + yytext()
+                            + " en línea " + (yyline + 1)
+                            + ", columna " + (yycolumn + 1));
+  }
+%}
+
+/* ------ Caracteres de separación ------ */
+//Diferentes formatos de salto de línea.
+LineaTerminada = \r|\n|\r\n
+
+// Caracteres distintos de un salto de línea.
+CaracterEntrada = [^\r\n]
+
+// Espacios que no generan tokens.
+EspacioBlanco = {LineaTerminada} | [ \t]
+
+/* ------ Commentarios ------ */
+// Agrupa los dos tipos de comentarios.
+Comment = {ComentarioLinea} | {ComentarioMultilinea}
+
+// Comentarios de línea, incluido al final del archivo.
+ComentarioLinea = \| {CaracterEntrada}* {LineaTerminada}?
+
+// Comentarios multilinea delimitados por ¡ y !.
+ComentarioMultilinea = "¡" {ContenidoComentario} "!"
+
+// Permite cualquier carácter excepto el delimitador de cierre.
+ContenidoComentario = [^!]*
+
+/* ------ Identificadores y literales ------ */
+Identificador = [a-zA-Z_][a-zA-Z0-9_]*
+Entero = 0|[1-9][0-9]*
+Float = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
+Cadena = \"[^\"\r\n]*\"
+Caracter = \'[^\'\r\n]\'
+Bool = "True"|"False"
+
+/* Estado léxico para la recuperación de errores del modo pánico.*/
+%xstate Panico
+
+%%
+
+/*
+* Reglas de reconocimiento de tokens en el estado inicial.
+* Se relaciona un patrón léxico con un terminal definido 
+*   en la clase sym.
+*/
+<YYINITIAL> {
+/* ------ Palabras reservadas ------ */
+"glob"       { return symbol(sym.GLOB); }
+"loc"        { return symbol(sym.LOC); }
+"gift"       { return symbol(sym.GIFT); }
+"navidad"    { return symbol(sym.NAVIDAD); }
+"coal"       { return symbol(sym.COAL); }
+
+/* ------ Tipos de datos ------ */
+"int"       { return symbol(sym.TIPO_ENTERO); }
+"float"     { return symbol(sym.TIPO_FLOTANTE); }
+"boolean"   { return symbol(sym.TIPO_BOOLEANO); }
+"char"      { return symbol(sym.TIPO_CARACTER); }
+"string"    { return symbol(sym.TIPO_CADENA); }
+
+/* ------ Estructuras de control ------ */
+"if"         { return symbol(sym.IF); }
+"elif"       { return symbol(sym.ELIF); }
+"else"       { return symbol(sym.ELSE); }
+"loop"       { return symbol(sym.LOOP); }
+"exit"       { return symbol(sym.EXIT); }
+"when"       { return symbol(sym.WHEN); }
+"end"        { return symbol(sym.END); }
+"switch"     { return symbol(sym.SWITCH); }
+"return"     { return symbol(sym.RETURN); }
+"break"      { return symbol(sym.BREAK); }
+
+/* ------ Entrada y salida ------ */
+"show"       { return symbol(sym.SHOW); }
+"get"        { return symbol(sym.GET); }
+
+
+/* ------ Operadores aritméticos ------ */
+"++"         { return symbol(sym.INCREMENTO); }
+"--"         { return symbol(sym.DECREMENTO); }
+"+"          { return symbol(sym.SUMA); }
+"-"          { return symbol(sym.RESTA); }
+"*"          { return symbol(sym.MULTIPLICACION); }
+"//"         { return symbol(sym.DIVISION_ENTERA); }
+"/"          { return symbol(sym.DIVISION); }
+"mod"        { return symbol(sym.MODULO); }
+"pot"        { return symbol(sym.POTENCIA); }
+
+/* ------ Operadores relacionales ------ */
+"<"         { return symbol(sym.MENOR); }
+">"         { return symbol(sym.MAYOR); }
+"="         { return symbol(sym.IGUAL); }
+"<="        { return symbol(sym.MENOR_IGUAL); }
+">="        { return symbol(sym.MAYOR_IGUAL); }
+"!="        { return symbol(sym.DIFERENTE); }
+
+/* ------ Operadores lógicos ------ */
+"λ"          { return symbol(sym.AND); }
+"θ"          { return symbol(sym.OR); }
+"Σ"          { return symbol(sym.NOT); }
+
+/* ------ Delimitadores ------ */
+"¿"          { return symbol(sym.BLOQUE_ABRE); }
+"?"          { return symbol(sym.BLOQUE_CIERRA); }
+"є"          { return symbol(sym.PARENTESIS_ABRE); }
+"э"          { return symbol(sym.PARENTESIS_CIERRA); }
+"ʃ"          { return symbol(sym.INDICE_ABRE); }
+"ʅ"          { return symbol(sym.INDICE_CIERRA); }
+"»"          { return symbol(sym.FIN_SENTENCIA); }
+","          { return symbol(sym.COMA); }
+
+/* ------ Asignación ------ */
+"Ͱ"          { return symbol(sym.ASIGNACION); }
+
+/* ------ Literales ------ */
+{Entero}     { return symbol(sym.LITERAL_ENTERO); }
+{Float}      { return symbol(sym.LITERAL_FLOTANTE); }
+{Caracter}   { return symbol(sym.LITERAL_CARACTER); }
+{Cadena}     { return symbol(sym.LITERAL_CADENA); }
+{Bool}       { return symbol(sym.LITERAL_BOOLEANO); }
+
+
+/* ------ Identificadores ------ */
+{Identificador} { return symbol(sym.IDENTIFICADOR); }
+
+/* ------ Comentarios ------ */
+{Comment}       { /* Ignorar comentarios */ }
+
+/* ------ Espacios en blanco ------ */
+{EspacioBlanco} { /* Ignorar espacios en blanco */ }
+}
+
+/* ------ Manejo de errores ------ */
+
+/*
+* Detecta caracteres que no coinciden con ninguna regla léxica,
+* reporta el error y activa el estado de recuperación.
+*/
+<YYINITIAL> [^] {
+    reportarError();
+    yybegin(Panico);
+}
+
+/*
+* Descarta los caracteres restantes de la línea afectada.
+* Al reconocer un salto de línea, restablece el estado
+* inicial para continuar el análisis léxico.
+*/
+<Panico>{
+  {CaracterEntrada}+ { /* Ignorar caracteres */ }
+  {LineaTerminada} {yybegin(YYINITIAL);}
+}
