@@ -24,7 +24,9 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java_cup.runtime.Symbol;
+import java.util.List;
+
+
 
 public class Main {
     /*
@@ -79,25 +81,21 @@ public class Main {
                 // Escribir el encabezado del reporte
                 Reporte.escribirEncabezado(archivoTokens);
 
-                // Obtener el primer token
-                Symbol token = scanner.next_token();
+                // Realizar el analisis lexico hasta el final del archivo
+            while (scanner.next_token().sym != sym.EOF) {
+                // Los tokens se almacenan en el scanner
+            }
 
-                // Contador de tokens reconocidos
-                int cantidadTokens = 0;
+            // Obtener la lista de tokens reconocidos
+            List<TokenInfo> tokens = scanner.getTokens();
 
-                // Recorrer los tokens hasta el final del archivo
-                while (token.sym != sym.EOF) {
-                    // Escribir el token en el reporte
-                    Reporte.escribirToken(archivoTokens, token);
+            // Recorrer la lista y escribir los tokens en el reporte
+            for (TokenInfo token : tokens) {
+                Reporte.escribirToken(archivoTokens, token);
+            }
 
-                    // Incrementar la cantidad de tokens reconocidos
-                    cantidadTokens++;
-
-                    // Obtener el siguiente token
-                    token = scanner.next_token();
-                }
                 // Escribir el resumen de tokens y lexemas reconocidos
-                Reporte.escribirTotal(archivoTokens, cantidadTokens, scanner.getCantidadComentarios());
+                Reporte.escribirTotal(archivoTokens, tokens.size(), scanner.getCantidadComentarios());
 
                 // Escribir los errores encontrados
                 Reporte.escribirErrores(archivoErrores, scanner.getErrores());

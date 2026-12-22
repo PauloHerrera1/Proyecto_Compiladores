@@ -1,6 +1,8 @@
 import java.io.PrintWriter;
 import java.util.List;
+
 import java_cup.runtime.Symbol;
+
 
 /*  
  * Archivo: Reporte.java
@@ -38,20 +40,20 @@ public class Reporte {
     }
 
     /*
-     * Objetivo: Escribir la información de un token reconocido en el reporte de tokens.
-     * Entrada: Objeto PrintWriter correspondiente al archivo de salida y
-     *  objeto Symbol con la información del token.
-     * Salida: Se escribe la información del token en el archivo de salida.
-     * Restricciones: El objeto PrintWriter debe estar abierto y listo para escribir.
+     * Objetivo: Escribir la información de un token en el reporte.
+     * Entrada: Archivo de salida y objeto TokenInfo.
+     * Salida: Tipo, lexema, línea y columna del token.
+     * Restricciones: El archivo debe estar abierto para escritura.
      */
-    public static void escribirToken(PrintWriter archivo, Symbol token){
-        String tipo = sym.terminalNames[token.sym];
+
+    public static void escribirToken(PrintWriter archivo, TokenInfo token){
+         String tipo = sym.terminalNames[token.tipo];
 
         archivo.printf("%-25s %-25s %-10d %-10d%n",
                     tipo,
-                    token.value,
-                    token.left + 1,
-                    token.right + 1);
+                    token.lexema,
+                    token.linea,
+                    token.columna);
     }
 
     /*
