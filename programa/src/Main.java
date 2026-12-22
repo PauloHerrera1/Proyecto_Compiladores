@@ -3,15 +3,16 @@
  * Archivo: Main.java
  *
  * Objetivo:
- * Ejecutar el analizador lexico sobre un archivo fuente
- * y mostrar los tokens reconocidos y generar los reportes
- * de tokens y errores lexicos encontrados.
+ * Coordinar la generación del analizador léxico, el procesamiento
+ * de un archivo fuente y la generación de los reportes de tokens
+ * y errores léxicos encontrados.
  *
  * Entrada:
- * Archivo de texto con el codigo fuente.
+ * Archivo de codigo fuente.
  *
  * Salida:
- * Reportes de tokens y errores lexicos encontrados en el archivo fuente.
+ * Archivos Java generados mediante JFlex y Java CUP,
+ * reporte de tokens y errores léxicos.
  *
  * Restricciones:
  * Unicamente realiza analisis lexico.
@@ -26,16 +27,15 @@ import java.nio.file.Path;
 import java_cup.runtime.Symbol;
 
 public class Main {
-
     /*
-     * Objetivo: Iniciar el analisis lexico del archivo fuente y
-     *  generar los reportes de tokens y errores lexicos encontrados.
-     * Entrada: Archivo de codigo fuente.
-     * Salida: Reportes de tokens y errores lexicos.
-     * Restricciones: El archivo fuente debe existir.
-     */
-    public static void main(String[] args) {
-
+    * Objetivo: Procesar el archivo fuente seleccionado por el usuario
+    *   y generar los reportes correspondientes al análisis léxico.
+    * Entrada: Nombre del archivo fuente ingresado por el usuario.
+    * Salida: Reporte de tokens y reporte de errores léxicos.
+    * Restricciones: El archivo fuente debe existir en la carpeta
+    *   pruebas y el analizador léxico debe estar compilado.
+    */
+    public static void analizador() {
         // Solicitar el nombre del archivo fuente
         java.util.Scanner entrada = new java.util.Scanner(System.in);
         System.out.print("Ingrese el nombre del archivo fuente: ");
@@ -82,14 +82,22 @@ public class Main {
                 // Obtener el primer token
                 Symbol token = scanner.next_token();
 
+                // Contador de tokens reconocidos
+                int cantidadTokens = 0;
+
                 // Recorrer los tokens hasta el final del archivo
                 while (token.sym != sym.EOF) {
                     // Escribir el token en el reporte
                     Reporte.escribirToken(archivoTokens, token);
 
+                    // Incrementar la cantidad de tokens reconocidos
+                    cantidadTokens++;
+
                     // Obtener el siguiente token
                     token = scanner.next_token();
                 }
+                // Escribir el resumen de tokens y lexemas reconocidos
+                Reporte.escribirTotal(archivoTokens, cantidadTokens, scanner.getCantidadComentarios());
 
                 // Escribir los errores encontrados
                 Reporte.escribirErrores(archivoErrores, scanner.getErrores());
@@ -100,12 +108,84 @@ public class Main {
                 }
                 System.out.println("Analisis lexico finalizado.");
                 System.out.println("Reportes generados con exito.");
-
             }
-
         } catch (IOException e) {
-            // Manejar errores de lectura y escritura de archivos
+            // Por si hay rrores de lectura y escritura de archivos
             System.out.println("Error al procesar el archivo: " + e.getMessage());
         }
+    }
+
+    /* Objetivo: Ejecutar un comando del sistema.
+     * Entrada: Cadenasque representan el comando.
+     * Salida: Resultados y mensajes del proceso en la terminal.
+     * Restricciones: Los argumentos deben ser válidos y el comando debe existir.
+     */
+    public static void ejecutarComando(String... comando){
+        ProcessBuilder proceso = new ProcessBuilder(comando);
+        try {
+            proceso.inheritIO().start().waitFor();
+        } catch (IOException | InterruptedException e) {
+            System.err.println("Error al ejecutar el comando: " + e.getMessage());
+        }
+    }
+
+     /* Objetivo: Generar el parser y sym a partir del archivo Parser.cup.
+      * Entrada: Archivo de gramática Parser.cup.
+      * Salida: Archivos parser.java y sym.java en la carpeta src.
+      * Restricciones: El archivo de gramática debe existir y ser válido.
+      */
+    public static void generarParser(){
+        ejecutarComando("java", "-cp", "programa/lib/*",
+                        "java_cup.Main",
+                        "-destdir", "programa/src",
+                        "programa/src/Parser.cup");
+    }
+
+    /* Objetivo: Generar el scanner a partir del archivo de especificación Lexer.flex.
+     * Entrada: Archivo de especificación Lexer.flex.
+     * Salida: Archivo Scanner.java en la carpeta src.
+     * Restricciones: El archivo de especificación debe existir y ser válido.
+     */
+    public static void generarScanner(){
+        ejecutarComando("java", "-cp", "programa/lib/*",
+                        "jflex.Main",
+                        "-d", "programa/src",
+                        "programa/src/Lexer.flex");
+    }
+
+    /* Objetivo: Eliminar los archivos fuente generados previamente
+     *   mediante JFlex y Java CUP.
+     * Entrada: Rutas predefinidas de los archivos generados.
+     * Salida: Eliminación de los archivos generados anteriormente.
+     * Restricciones: Solo se eliminan los archivos ubicados
+     *   en las rutas especificadas.
+     */
+    public static void limpiarArchivos(){
+        try {
+            Files.deleteIfExists(Path.of("programa/src/Scanner.java"));
+            Files.deleteIfExists(Path.of("programa/src/parser.java"));
+            Files.deleteIfExists(Path.of("programa/src/sym.java"));
+            Files.deleteIfExists(Path.of("programa/src/Scanner.java~"));
+        } catch (IOException e) {
+            System.err.println("Error al limpiar archivos: " + e.getMessage());
+        }
+    }
+
+    /*
+    * Objetivo: Coordinar la limpieza, generación, compilación
+    *   y ejecución del analizador léxico.
+    * Entrada: Argumentos de ejecución del programa.
+    * Salida: Archivos generados mediante JFlex y Java CUP,
+    *   reportes de tokens y errores léxicos.
+    * Restricciones: Las especificaciones léxicas deben ser válidas
+    *   y el ambiente de desarrollo debe estar configurado.
+    */
+    public static void main(String[] args) {
+        /*
+        limpiarArchivos();
+        generarParser();
+        generarScanner();
+        */
+        analizador();
     }
 }

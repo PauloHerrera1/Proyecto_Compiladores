@@ -2,10 +2,11 @@ loc int edad Ͱ 25 »
 glob float precio Ͱ 12.5 »
 show є "Hola mundo" э »
 
-| Este es un comentario de una línea
+| Comentario de una línea
 
-¡ Este es un comentario
-de varias líneas !
+¡ Comentario de 
+varias líneas !
 
 edad Ͱ @ 8 + 2 »
-show є edad э »
+show є edad э » @
+Hola

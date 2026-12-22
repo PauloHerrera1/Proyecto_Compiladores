@@ -54,7 +54,7 @@ import java.util.ArrayList;
   *   el análisis del código fuente.
   * Entrada: No aplica, utiliza la información de la coincidencia 
   *   actual del scanner.
-  * Salida: Se almacena el error en la lista de errores.
+  * Salida: Se almacena el error en la lista de errores como un string.
   */
   private void reportarError() {
     String error = "Error léxico: " + yytext()
@@ -71,6 +71,18 @@ import java.util.ArrayList;
   */
   public List<String> getErrores() {
       return errores;
+  }
+
+  // Contador de comentarios
+  private int cantidadComentarios = 0;
+
+  /*
+  * Objetivo: Obtener la cantidad de comentarios reconocidos.
+  * Entrada: No aplica.
+  * Salida: Cantidad total de comentarios reconocidos.
+  */
+  public int getCantidadComentarios() {
+      return cantidadComentarios;
   }
 %}
 
@@ -100,10 +112,10 @@ ContenidoComentario = [^!]*
 /* ------ Identificadores y literales ------ */
 Identificador = [a-zA-Z_][a-zA-Z0-9_]*
 Entero = 0|[1-9][0-9]*
-Float = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
+Float = (0|[1-9][0-9]*)\.([0-9]*[1-9]|0)
 Cadena = \"[^\"\r\n]*\"
 Caracter = \'[^\'\r\n]\'
-Bool = "True"|"False"
+Bool = "true"|"false"
 
 /* Estado léxico para la recuperación de errores del modo pánico.*/
 %xstate Panico
@@ -196,7 +208,7 @@ Bool = "True"|"False"
 {Identificador} { return symbol(sym.IDENTIFICADOR); }
 
 /* ------ Comentarios ------ */
-{Comment}       { /* Ignorar comentarios */ }
+{Comment}       { cantidadComentarios++; /* Ignora el comment pero igual se cuentan */ }
 
 /* ------ Espacios en blanco ------ */
 {EspacioBlanco} { /* Ignorar espacios en blanco */ }

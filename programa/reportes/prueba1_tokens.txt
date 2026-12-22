@@ -23,3 +23,6 @@ PARENTESIS_ABRE           є                         11         6
 IDENTIFICADOR             edad                      11         8         
 PARENTESIS_CIERRA         э                         11         13        
 FIN_SENTENCIA             »                         11         15        
+IDENTIFICADOR             Hola                      12         1         
+Total de tokens reconocidos: 25
+Total de lexemas reconocidos: 27
