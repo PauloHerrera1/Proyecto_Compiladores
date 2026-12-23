@@ -4,3 +4,6 @@ programa/bin/
 
 # Copias de respaldo
 *~
+
+# Reportes generados y pruebas
+*.txt

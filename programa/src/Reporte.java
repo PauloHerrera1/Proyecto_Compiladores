@@ -1,9 +1,6 @@
 import java.io.PrintWriter;
 import java.util.List;
 
-import java_cup.runtime.Symbol;
-
-
 /*  
  * Archivo: Reporte.java
  *

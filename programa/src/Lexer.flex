@@ -90,6 +90,7 @@ import java.util.ArrayList;
   * Entrada: No aplica, utiliza la información de la coincidencia
   *   actual del scanner.
   * Salida: Se almacena el error en la lista de errores como un string.
+  * Restricciones: Ninguna.
   */
   private void reportarError() {
       String error = "Error léxico: " + yytext()
@@ -104,6 +105,7 @@ import java.util.ArrayList;
   *   para así crear el reporte de errores.
   * Entrada: No aplica, utiliza la lista declarada en este bloque.
   * Salida: La lista de errores.
+  * Restricciones: Ninguna.
   */
   public List<String> getErrores() {
       return errores;
@@ -116,6 +118,7 @@ import java.util.ArrayList;
   * Objetivo: Obtener la cantidad de comentarios reconocidos.
   * Entrada: No aplica.
   * Salida: Cantidad total de comentarios reconocidos.
+  * Restricciones: Ninguna.
   */
   public int getCantidadComentarios() {
       return cantidadComentarios;

@@ -179,11 +179,11 @@ public class Main {
     *   y el ambiente de desarrollo debe estar configurado.
     */
     public static void main(String[] args) {
-        /*
+        ///*
         limpiarArchivos();
         generarParser();
         generarScanner();
-        */
+        //*/
         analizador();
     }
 }

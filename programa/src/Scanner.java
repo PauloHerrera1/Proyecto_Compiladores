@@ -457,6 +457,7 @@ class Scanner implements java_cup.runtime.Scanner {
   * Entrada: No aplica, utiliza la información de la coincidencia
   *   actual del scanner.
   * Salida: Se almacena el error en la lista de errores como un string.
+  * Restricciones: Ninguna.
   */
   private void reportarError() {
       String error = "Error léxico: " + yytext()
@@ -471,6 +472,7 @@ class Scanner implements java_cup.runtime.Scanner {
   *   para así crear el reporte de errores.
   * Entrada: No aplica, utiliza la lista declarada en este bloque.
   * Salida: La lista de errores.
+  * Restricciones: Ninguna.
   */
   public List<String> getErrores() {
       return errores;
@@ -483,6 +485,7 @@ class Scanner implements java_cup.runtime.Scanner {
   * Objetivo: Obtener la cantidad de comentarios reconocidos.
   * Entrada: No aplica.
   * Salida: Cantidad total de comentarios reconocidos.
+  * Restricciones: Ninguna.
   */
   public int getCantidadComentarios() {
       return cantidadComentarios;
