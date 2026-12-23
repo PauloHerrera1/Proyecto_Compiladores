@@ -24,5 +24,10 @@ IDENTIFICADOR             edad                      11         8
 PARENTESIS_CIERRA         э                         11         13        
 FIN_SENTENCIA             »                         11         15        
 IDENTIFICADOR             Hola                      12         1         
-Total de tokens reconocidos: 25
-Total de lexemas reconocidos: 27
+LITERAL_FLOTANTE          34.0                      16         1         
+LITERAL_CADENA            "gfss"                    17         1         
+LITERAL_ENTERO            344                       18         1         
+SUMA                      +                         18         4         
+LITERAL_ENTERO            45                        18         5         
+Total de tokens reconocidos: 30
+Total de lexemas reconocidos: 32

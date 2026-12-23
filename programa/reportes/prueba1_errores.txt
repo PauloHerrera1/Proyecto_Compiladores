@@ -1,3 +1,4 @@
 Error léxico: @ en línea 10, columna 8
 Error léxico: @ en línea 11, columna 17
-Se encontraron 2 errores lexicos.
+Error léxico: ¡ en línea 14, columna 1
+Se encontraron 3 errores lexicos.
